@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        El servidor de revistas.uteq.edu.ec no envía el certificado intermedio,
+        por eso se incluye como ancla de confianza para este dominio.
+        También se mantiene el almacén del sistema.
+    -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">revistas.uteq.edu.ec</domain>
+        <trust-anchors>
+            <certificates src="@raw/sectigo_public_server_auth_ca_dv_r36" />
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
