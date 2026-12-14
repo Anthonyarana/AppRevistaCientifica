@@ -2,11 +2,34 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Pantallas de la app: el id coincide con el destino del nav_graph -->
-    <group android:checkableBehavior="single">
+    <group android:id="@+id/grupo_app" android:checkableBehavior="single">
         <item
-            android:id="@+id/revistasFragment"
-            android:icon="@drawable/ic_revistas"
-            android:title="Revistas científicas" />
+            android:id="@+id/homeFragment"
+            android:icon="@drawable/ic_home"
+            android:title="Inicio" />
+    </group>
+
+    <!-- Cada revista abre directamente sus ediciones (ids en MainActivity) -->
+    <item android:title="Revistas científicas">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/menu_revista_csye"
+                    android:icon="@drawable/ic_revistas"
+                    android:title="Ciencias Sociales y Económicas" />
+                <item
+                    android:id="@+id/menu_revista_cyt"
+                    android:icon="@drawable/ic_revistas"
+                    android:title="Ciencia y Tecnología" />
+                <item
+                    android:id="@+id/menu_revista_ingenio"
+                    android:icon="@drawable/ic_revistas"
+                    android:title="InGenio" />
+            </group>
+        </menu>
+    </item>
+
+    <group android:id="@+id/grupo_acerca" android:checkableBehavior="single">
         <item
             android:id="@+id/acercaFragment"
             android:icon="@drawable/ic_home"

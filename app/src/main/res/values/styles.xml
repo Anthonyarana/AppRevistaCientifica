@@ -6,4 +6,10 @@
         <item name="android:statusBarColor">#17623B</item>
         <item name="android:navigationBarColor">#F3F6F4</item>
     </style>
+
+    <!-- Toolbar verde: icono del menú (hamburguesa) y flecha atrás en blanco -->
+    <style name="ThemeOverlay.RevistasUTEQ.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="colorOnSurface">@android:color/white</item>
+    </style>
 </resources>

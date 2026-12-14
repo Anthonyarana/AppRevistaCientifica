@@ -15,6 +15,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
@@ -23,6 +24,15 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.navigation.NavigationView
 
 class MainActivity : AppCompatActivity() {
+
+    private companion object {
+        /** Opción del menú → journal_id de la revista en revistas.uteq.edu.ec/ws/journals.php */
+        val REVISTAS = mapOf(
+            R.id.menu_revista_csye to "3",
+            R.id.menu_revista_cyt to "2",
+            R.id.menu_revista_ingenio to "1"
+        )
+    }
 
     private lateinit var drawer: DrawerLayout
     private lateinit var navController: NavController
@@ -42,7 +52,7 @@ class MainActivity : AppCompatActivity() {
 
         // Pantallas principales: muestran el icono del menú en vez de la flecha atrás.
         val config = AppBarConfiguration(
-            setOf(R.id.revistasFragment, R.id.acercaFragment),
+            setOf(R.id.homeFragment, R.id.issuesFragment, R.id.acercaFragment),
             drawer
         )
         NavigationUI.setupWithNavController(toolbar, navController, config)
@@ -55,15 +65,26 @@ class MainActivity : AppCompatActivity() {
             R.id.menu_tiktok to R.string.url_tiktok
         )
         navView.setNavigationItemSelectedListener { item ->
+            val revista = REVISTAS[item.itemId]
             val enlace = enlaces[item.itemId]
-            val manejado = if (enlace != null) {
-                abrirEnNavegador(getString(enlace))
-                false
-            } else {
-                NavigationUI.onNavDestinationSelected(item, navController)
+            val manejado = when {
+                revista != null -> { abrirRevista(revista, item.title.toString()); true }
+                enlace != null -> { abrirEnNavegador(getString(enlace)); false }
+                else -> NavigationUI.onNavDestinationSelected(item, navController)
             }
             drawer.closeDrawer(GravityCompat.START)
             manejado
+        }
+
+        // Marca en el menú la revista que se está viendo.
+        navController.addOnDestinationChangedListener { _, destino, args ->
+            if (destino.id == R.id.pubsFragment || destino.id == R.id.htmlFragment) {
+                return@addOnDestinationChangedListener // se mantiene la revista marcada
+            }
+            val actual = if (destino.id == R.id.issuesFragment) args?.getString("journal_id") else null
+            for ((itemId, journalId) in REVISTAS) {
+                navView.menu.findItem(itemId)?.isChecked = journalId == actual
+            }
         }
 
         cargarPerfil(navView.getHeaderView(0))
@@ -114,6 +135,18 @@ class MainActivity : AppCompatActivity() {
             }
         })
         cerrar.isEnabled = drawer.isDrawerVisible(GravityCompat.START)
+    }
+
+    /** Abre las ediciones de una revista; "atrás" vuelve siempre a Inicio. */
+    private fun abrirRevista(journalId: String, titulo: String) {
+        val args = Bundle().apply {
+            putString("journal_id", journalId)
+            putString("titulo", titulo)
+        }
+        val opciones = NavOptions.Builder()
+            .setPopUpTo(R.id.homeFragment, false)
+            .build()
+        navController.navigate(R.id.issuesFragment, args, opciones)
     }
 
     private fun abrirEnNavegador(url: String) {

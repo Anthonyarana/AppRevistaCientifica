@@ -2,16 +2,14 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/revistasFragment">
+    app:startDestination="@id/homeFragment">
 
     <fragment
-        android:id="@+id/revistasFragment"
-        android:name="com.uteq.software.apprevistacientifica.RevistasFragment"
-        android:label="Revistas científicas">
-        <action
-            android:id="@+id/action_revistas_to_issues"
-            app:destination="@id/issuesFragment" />
-    </fragment>
+        android:id="@+id/homeFragment"
+        android:name="com.uteq.software.apprevistacientifica.HomeFragment"
+        android:label="Inicio" />
+
+    <!-- Se abre desde el menú lateral con el journal_id de cada revista -->
 
     <fragment
         android:id="@+id/issuesFragment"

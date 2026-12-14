@@ -1,14 +1,8 @@
 # App Revista Científica
 
-## Menú lateral (NavigationView)
+## Menú desplazable de las revistas de la UTEQ
 
-La app usa una sola `MainActivity` con `DrawerLayout`, `MaterialToolbar` y `NavigationView`. Las pantallas son Fragments conectados con Navigation Component (`res/navigation/nav_graph.xml`):
-
-- **Revistas científicas** → ediciones → artículos → vista HTML (el PDF se descarga).
-- **Acerca de la app**.
-- **UTEQ en línea**: Noticias, Videos (YouTube) y TikTok oficiales de la UTEQ, que se abren en el navegador.
-
-El encabezado del menú muestra la foto de perfil (se carga con Glide desde el SGA, con un avatar por defecto si no hay conexión), el nombre y un subtítulo. Para cambiarlos, edita `perfil_nombre`, `perfil_detalle` y `perfil_foto_url` en `app/src/main/res/values/strings.xml`.
+<img src="screenshots/5.png" width="300">
 
 ## Revistas científicas de la UTEQ
 
