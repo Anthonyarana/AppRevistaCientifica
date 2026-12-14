@@ -1,7 +1,6 @@
 package com.uteq.software.apprevistacientifica.adapters
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,13 +8,15 @@ import android.widget.TextView
 import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
-import com.uteq.software.apprevistacientifica.HtmlActivity
 import com.uteq.software.apprevistacientifica.Models.Publicacion
 import com.uteq.software.apprevistacientifica.R
 import com.uteq.software.apprevistacientifica.utils.Enlaces
 
 
-class PublicacionAdapter(private val datos: List<Publicacion>) :
+class PublicacionAdapter(
+    private val datos: List<Publicacion>,
+    private val abrirHtml: (Publicacion) -> Unit
+) :
     RecyclerView.Adapter<PublicacionAdapter.Holder>() {
 
     class Holder(p: View) : RecyclerView.ViewHolder(p) {
@@ -46,11 +47,7 @@ class PublicacionAdapter(private val datos: List<Publicacion>) :
         h.html.isEnabled = x.html.isNotBlank()
 
         h.pdf.setOnClickListener { Enlaces.descargar(it.context, x.pdf) }
-        h.html.setOnClickListener {
-            val i = Intent(it.context, HtmlActivity::class.java)
-            i.putExtra("url", x.html)
-            it.context.startActivity(i)
-        }
+        h.html.setOnClickListener { abrirHtml(x) }
 
         h.itemView.setOnClickListener {
             AlertDialog.Builder(it.context)

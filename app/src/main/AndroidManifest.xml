@@ -13,20 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RevistasUTEQ">
 
+        <!-- Una sola Activity: las pantallas son Fragments dentro del menú lateral -->
         <activity
-            android:name=".HtmlActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".PubsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".IssuesActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".RevistasActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

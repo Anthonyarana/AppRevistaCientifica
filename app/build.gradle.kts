@@ -44,5 +44,9 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.volley)
     implementation(libs.glide)
+    implementation(libs.androidx.navigation.fragment)
+    implementation(libs.androidx.navigation.ui)
+    implementation(libs.androidx.drawerlayout)
+    implementation(libs.circleimageview)
 
 }

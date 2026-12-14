@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/revistasFragment">
+
+    <fragment
+        android:id="@+id/revistasFragment"
+        android:name="com.uteq.software.apprevistacientifica.RevistasFragment"
+        android:label="Revistas científicas">
+        <action
+            android:id="@+id/action_revistas_to_issues"
+            app:destination="@id/issuesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/issuesFragment"
+        android:name="com.uteq.software.apprevistacientifica.IssuesFragment"
+        android:label="{titulo}">
+        <argument android:name="journal_id" app:argType="string" />
+        <argument android:name="titulo" app:argType="string" android:defaultValue="Ediciones" />
+        <action
+            android:id="@+id/action_issues_to_pubs"
+            app:destination="@id/pubsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pubsFragment"
+        android:name="com.uteq.software.apprevistacientifica.PubsFragment"
+        android:label="{titulo}">
+        <argument android:name="issue_id" app:argType="string" />
+        <argument android:name="titulo" app:argType="string" android:defaultValue="Artículos" />
+        <action
+            android:id="@+id/action_pubs_to_html"
+            app:destination="@id/htmlFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/htmlFragment"
+        android:name="com.uteq.software.apprevistacientifica.HtmlFragment"
+        android:label="{titulo}">
+        <argument android:name="url" app:argType="string" />
+        <argument android:name="titulo" app:argType="string" android:defaultValue="Artículo" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/acercaFragment"
+        android:name="com.uteq.software.apprevistacientifica.AcercaFragment"
+        android:label="Acerca de la app" />
+
+</navigation>

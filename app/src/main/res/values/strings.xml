@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">Revistas UTEQ</string>
+
+    <!-- Encabezado del menú lateral: cambia aquí tu nombre y subtítulo -->
+    <string name="perfil_nombre">Anthony Arana</string>
+    <string name="perfil_detalle">Estudiante · UTEQ</string>
+    <string name="perfil_foto_url">https://sga.uteq.edu.ec/media/fotos/2023/05/18/foto_2023518184032.jpg</string>
+
+    <!-- Enlaces oficiales de la UTEQ que se abren en el navegador -->
+    <string name="url_noticias">https://www.uteq.edu.ec/es/comunicacion</string>
+    <string name="url_youtube">https://www.youtube.com/@UTEQCHANNEL</string>
+    <string name="url_tiktok">https://www.tiktok.com/@uteq.ec</string>
+
+    <string name="menu_abrir">Abrir menú</string>
+    <string name="menu_cerrar">Cerrar menú</string>
 </resources>

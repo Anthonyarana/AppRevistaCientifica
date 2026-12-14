@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Pantallas de la app: el id coincide con el destino del nav_graph -->
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/revistasFragment"
+            android:icon="@drawable/ic_revistas"
+            android:title="Revistas científicas" />
+        <item
+            android:id="@+id/acercaFragment"
+            android:icon="@drawable/ic_home"
+            android:title="Acerca de la app" />
+    </group>
+
+    <!-- Enlaces oficiales de la UTEQ (se abren en el navegador) -->
+    <item android:title="UTEQ en línea">
+        <menu>
+            <item
+                android:id="@+id/menu_noticias"
+                android:icon="@drawable/ic_noticias"
+                android:title="Noticias UTEQ" />
+            <item
+                android:id="@+id/menu_videos"
+                android:icon="@drawable/ic_youtube"
+                android:title="Videos UTEQ" />
+            <item
+                android:id="@+id/menu_tiktok"
+                android:icon="@drawable/ic_tiktok"
+                android:title="TikTok UTEQ" />
+        </menu>
+    </item>
+
+</menu>

@@ -2,4 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="uteq_verde">#17623B</color>
+    <color name="uteq_dorado">#C7A30A</color>
+    <color name="uteq_fondo">#F3F6F4</color>
 </resources>

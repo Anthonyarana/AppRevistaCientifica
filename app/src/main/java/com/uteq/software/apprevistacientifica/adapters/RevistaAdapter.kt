@@ -1,6 +1,5 @@
 package com.uteq.software.apprevistacientifica.adapters
 
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,12 +8,14 @@ import android.widget.TextView
 import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.uteq.software.apprevistacientifica.IssuesActivity
 import com.uteq.software.apprevistacientifica.Models.Revista
 import com.uteq.software.apprevistacientifica.R
 
 
-class RevistaAdapter(private val datos: List<Revista>) :
+class RevistaAdapter(
+    private val datos: List<Revista>,
+    private val alTocar: (Revista) -> Unit
+) :
     RecyclerView.Adapter<RevistaAdapter.Holder>() {
 
     class Holder(p: View) : RecyclerView.ViewHolder(p) {
@@ -44,11 +45,6 @@ class RevistaAdapter(private val datos: List<Revista>) :
             .error(android.R.drawable.ic_menu_gallery)
             .into(h.portada)
 
-        h.itemView.setOnClickListener {
-            val i = Intent(it.context, IssuesActivity::class.java)
-            i.putExtra("journal_id", x.id)
-            i.putExtra("titulo", x.nombre)
-            it.context.startActivity(i)
-        }
+        h.itemView.setOnClickListener { alTocar(x) }
     }
 }
