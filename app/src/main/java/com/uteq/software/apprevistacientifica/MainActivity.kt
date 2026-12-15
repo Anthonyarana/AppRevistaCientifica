@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.Menu
 import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
@@ -32,6 +33,12 @@ class MainActivity : AppCompatActivity() {
             R.id.menu_revista_cyt to "2",
             R.id.menu_revista_ingenio to "1"
         )
+
+        /** Opciones desplegables del menú: cabecera → opciones que muestra u oculta. */
+        val DESPLEGABLES = mapOf(
+            R.id.menu_revistas to REVISTAS.keys.toList(),
+            R.id.menu_redes to listOf(R.id.menu_noticias, R.id.menu_videos, R.id.menu_tiktok)
+        )
     }
 
     private lateinit var drawer: DrawerLayout
@@ -52,19 +59,27 @@ class MainActivity : AppCompatActivity() {
 
         // Pantallas principales: muestran el icono del menú en vez de la flecha atrás.
         val config = AppBarConfiguration(
-            setOf(R.id.homeFragment, R.id.issuesFragment, R.id.acercaFragment),
+            setOf(
+                R.id.homeFragment, R.id.clientesFragment, R.id.productosFragment,
+                R.id.issuesFragment, R.id.acercaFragment
+            ),
             drawer
         )
         NavigationUI.setupWithNavController(toolbar, navController, config)
         NavigationUI.setupWithNavController(navView, navController)
 
-        // Las opciones de "UTEQ en línea" abren el navegador; el resto navega en la app.
+        // Las redes sociales abren el navegador; el resto navega en la app.
         val enlaces = mapOf(
             R.id.menu_noticias to R.string.url_noticias,
             R.id.menu_videos to R.string.url_youtube,
             R.id.menu_tiktok to R.string.url_tiktok
         )
         navView.setNavigationItemSelectedListener { item ->
+            // "Revistas" y "Redes sociales" solo despliegan o pliegan sus opciones.
+            if (item.itemId in DESPLEGABLES) {
+                desplegar(navView.menu, item.itemId, !desplegado(navView.menu, item.itemId))
+                return@setNavigationItemSelectedListener false
+            }
             val revista = REVISTAS[item.itemId]
             val enlace = enlaces[item.itemId]
             val manejado = when {
@@ -76,19 +91,34 @@ class MainActivity : AppCompatActivity() {
             manejado
         }
 
-        // Marca en el menú la revista que se está viendo.
+        // Marca en el menú la revista que se está viendo (también en sus ediciones y artículos)
+        // y deja abierto el desplegable de Revistas para que se vea cuál es.
+        var revistaActual: String? = null
         navController.addOnDestinationChangedListener { _, destino, args ->
-            if (destino.id == R.id.pubsFragment || destino.id == R.id.htmlFragment) {
-                return@addOnDestinationChangedListener // se mantiene la revista marcada
+            when (destino.id) {
+                R.id.issuesFragment -> revistaActual = args?.getString("journal_id")
+                R.id.pubsFragment, R.id.htmlFragment -> Unit // se mantiene la revista marcada
+                else -> revistaActual = null
             }
-            val actual = if (destino.id == R.id.issuesFragment) args?.getString("journal_id") else null
             for ((itemId, journalId) in REVISTAS) {
-                navView.menu.findItem(itemId)?.isChecked = journalId == actual
+                navView.menu.findItem(itemId)?.isChecked = journalId == revistaActual
             }
+            if (revistaActual != null) desplegar(navView.menu, R.id.menu_revistas, true)
         }
 
         cargarPerfil(navView.getHeaderView(0))
         cerrarMenuConAtras()
+    }
+
+    private fun desplegado(menu: Menu, cabecera: Int): Boolean =
+        menu.findItem(DESPLEGABLES.getValue(cabecera).first())?.isVisible == true
+
+    /** Muestra u oculta las opciones de un desplegable y gira su flecha. */
+    private fun desplegar(menu: Menu, cabecera: Int, abrir: Boolean) {
+        for (id in DESPLEGABLES.getValue(cabecera)) menu.findItem(id)?.isVisible = abrir
+        menu.findItem(cabecera)?.actionView?.animate()
+            ?.rotation(if (abrir) 180f else 0f)
+            ?.setDuration(200)
     }
 
     private fun ajustarBordes() {

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <!-- Pantallas de la app: el id coincide con el destino del nav_graph -->
     <group android:id="@+id/grupo_app" android:checkableBehavior="single">
@@ -7,51 +8,70 @@
             android:id="@+id/homeFragment"
             android:icon="@drawable/ic_home"
             android:title="Inicio" />
+        <item
+            android:id="@+id/clientesFragment"
+            android:icon="@drawable/ic_clientes"
+            android:title="Clientes" />
+        <item
+            android:id="@+id/productosFragment"
+            android:icon="@drawable/ic_productos"
+            android:title="Productos" />
     </group>
 
-    <!-- Cada revista abre directamente sus ediciones (ids en MainActivity) -->
-    <item android:title="Revistas científicas">
-        <menu>
-            <group android:checkableBehavior="single">
-                <item
-                    android:id="@+id/menu_revista_csye"
-                    android:icon="@drawable/ic_revistas"
-                    android:title="Ciencias Sociales y Económicas" />
-                <item
-                    android:id="@+id/menu_revista_cyt"
-                    android:icon="@drawable/ic_revistas"
-                    android:title="Ciencia y Tecnología" />
-                <item
-                    android:id="@+id/menu_revista_ingenio"
-                    android:icon="@drawable/ic_revistas"
-                    android:title="InGenio" />
-            </group>
-        </menu>
-    </item>
+    <!-- Desplegable: al tocar "Revistas" se muestran/ocultan las 3 revistas (MainActivity) -->
+    <group android:id="@+id/grupo_revistas" android:checkableBehavior="single">
+        <item
+            android:id="@+id/menu_revistas"
+            android:checkable="false"
+            android:icon="@drawable/ic_revistas"
+            android:title="Revistas"
+            app:actionLayout="@layout/menu_flecha" />
+        <item
+            android:id="@+id/menu_revista_csye"
+            android:icon="@drawable/ic_revistas"
+            android:title="Ciencias Sociales y Económicas"
+            android:visible="false" />
+        <item
+            android:id="@+id/menu_revista_cyt"
+            android:icon="@drawable/ic_revistas"
+            android:title="Ciencia y Tecnología"
+            android:visible="false" />
+        <item
+            android:id="@+id/menu_revista_ingenio"
+            android:icon="@drawable/ic_revistas"
+            android:title="InGenio"
+            android:visible="false" />
+    </group>
+
+    <!-- Desplegable: redes oficiales de la UTEQ (se abren en el navegador) -->
+    <group android:id="@+id/grupo_redes">
+        <item
+            android:id="@+id/menu_redes"
+            android:icon="@drawable/ic_redes"
+            android:title="Redes sociales"
+            app:actionLayout="@layout/menu_flecha" />
+        <item
+            android:id="@+id/menu_noticias"
+            android:icon="@drawable/ic_noticias"
+            android:title="Noticias UTEQ"
+            android:visible="false" />
+        <item
+            android:id="@+id/menu_videos"
+            android:icon="@drawable/ic_youtube"
+            android:title="Videos UTEQ"
+            android:visible="false" />
+        <item
+            android:id="@+id/menu_tiktok"
+            android:icon="@drawable/ic_tiktok"
+            android:title="TikTok UTEQ"
+            android:visible="false" />
+    </group>
 
     <group android:id="@+id/grupo_acerca" android:checkableBehavior="single">
         <item
             android:id="@+id/acercaFragment"
-            android:icon="@drawable/ic_home"
+            android:icon="@drawable/ic_info"
             android:title="Acerca de la app" />
     </group>
-
-    <!-- Enlaces oficiales de la UTEQ (se abren en el navegador) -->
-    <item android:title="UTEQ en línea">
-        <menu>
-            <item
-                android:id="@+id/menu_noticias"
-                android:icon="@drawable/ic_noticias"
-                android:title="Noticias UTEQ" />
-            <item
-                android:id="@+id/menu_videos"
-                android:icon="@drawable/ic_youtube"
-                android:title="Videos UTEQ" />
-            <item
-                android:id="@+id/menu_tiktok"
-                android:icon="@drawable/ic_tiktok"
-                android:title="TikTok UTEQ" />
-        </menu>
-    </item>
 
 </menu>

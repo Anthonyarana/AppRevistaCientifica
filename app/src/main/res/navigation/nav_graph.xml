@@ -9,6 +9,23 @@
         android:name="com.uteq.software.apprevistacientifica.HomeFragment"
         android:label="Inicio" />
 
+    <!-- Pantallas de solo texto (SeccionFragment lee titulo y mensaje) -->
+    <fragment
+        android:id="@+id/clientesFragment"
+        android:name="com.uteq.software.apprevistacientifica.SeccionFragment"
+        android:label="Clientes">
+        <argument android:name="titulo" app:argType="string" android:defaultValue="Clientes" />
+        <argument android:name="mensaje" app:argType="string" android:defaultValue="Aquí se mostrarán los clientes" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productosFragment"
+        android:name="com.uteq.software.apprevistacientifica.SeccionFragment"
+        android:label="Productos">
+        <argument android:name="titulo" app:argType="string" android:defaultValue="Productos" />
+        <argument android:name="mensaje" app:argType="string" android:defaultValue="Aquí se mostrarán los productos" />
+    </fragment>
+
     <!-- Se abre desde el menú lateral con el journal_id de cada revista -->
 
     <fragment
